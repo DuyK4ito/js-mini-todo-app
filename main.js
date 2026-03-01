@@ -91,85 +91,84 @@ function handleTaskAction(e) {
     }
 }
 
+function renderTask() {
+    // Check if tasks are available or not to display empty message
+    tasks.length === 0
+        ? emptyMessage.classList.add("show")
+        : emptyMessage.classList.remove("show");
+
+    const items = tasks
+        .map(
+            (task, index) =>
+                `
+        <li class="task-item ${
+            task.completed ? "completed" : ""
+        }" data-index="${index}">
+            <span class="task-title">${DOMPurify.sanitize(task.title, {
+                ALLOWED_TAGS: [], // Remove HTML tags from user input & reduce chances of XSS attack
+            })}</span>
+            <div class="task-action">
+                <button class="task-btn edit">Edit</button>
+                <button class="task-btn done">${
+                    task.completed ? "Mark as undone" : "Mark as done"
+                }</button>
+                <button class="task-btn delete">Delete</button>
+            </div>
+        </li>
+        `
+        )
+        .join("");
+
+    taskList.innerHTML = items;
+}
+
 // function renderTask() {
-//     // Check if tasks are available or not to display empty message
-//     tasks.length === 0
-//         ? emptyMessage.classList.add("show")
-//         : emptyMessage.classList.remove("show");
+//     taskList.innerHTML = ""; // clear list
 
-//     const items = tasks
-//         .map(
-//             (task, index) =>
-//                 `
-//         <li class="task-item ${
-//             task.completed ? "completed" : ""
-//         }" data-index="${index}">
-//             <span class="task-title">${DOMPurify.sanitize(task.title, {
-//                 ALLOWED_TAGS: [], // Remove HTML tags from user input & reduce chances of XSS attack
-//             })}</span>
-//             <div class="task-action">
-//                 <button class="task-btn edit">Edit</button>
-//                 <button class="task-btn done">${
-//                     task.completed ? "Mark as undone" : "Mark as done"
-//                 }</button>
-//                 <button class="task-btn delete">Delete</button>
-//             </div>
-//         </li>
-//         `
-//         )
-//         .join("");
+//     if (tasks.length === 0) {
+//         emptyMessage.classList.add("show");
+//         return;
+//     }
 
-//     taskList.innerHTML = items;
+//     emptyMessage.classList.remove("show");
+
+//     tasks.forEach((task, index) => {
+//         const li = document.createElement("li");
+//         li.className = "task-item";
+//         if (task.completed) li.classList.add("completed");
+//         li.dataset.index = index;
+
+//         // Title
+//         const span = document.createElement("span");
+//         span.className = "task-title";
+//         span.textContent = task.title;
+
+//         // Action wrapper
+//         const actionDiv = document.createElement("div");
+//         actionDiv.className = "task-action";
+
+//         // Edit button
+//         const editBtn = document.createElement("button");
+//         editBtn.className = "task-btn edit";
+//         editBtn.textContent = "Edit";
+
+//         // Done button
+//         const doneBtn = document.createElement("button");
+//         doneBtn.className = "task-btn done";
+//         doneBtn.textContent = task.completed
+//             ? "Mark as undone"
+//             : "Mark as done";
+
+//         // Delete button
+//         const deleteBtn = document.createElement("button");
+//         deleteBtn.className = "task-btn delete";
+//         deleteBtn.textContent = "Delete";
+
+//         actionDiv.append(editBtn, doneBtn, deleteBtn);
+//         li.append(span, actionDiv);
+//         taskList.appendChild(li);
+//     });
 // }
 
 // Render task that are currently available
-
-function renderTask() {
-    taskList.innerHTML = ""; // clear list
-
-    if (tasks.length === 0) {
-        emptyMessage.classList.add("show");
-        return;
-    }
-
-    emptyMessage.classList.remove("show");
-
-    tasks.forEach((task, index) => {
-        const li = document.createElement("li");
-        li.className = "task-item";
-        if (task.completed) li.classList.add("completed");
-        li.dataset.index = index;
-
-        // Title
-        const span = document.createElement("span");
-        span.className = "task-title";
-        span.textContent = task.title;
-
-        // Action wrapper
-        const actionDiv = document.createElement("div");
-        actionDiv.className = "task-action";
-
-        // Edit button
-        const editBtn = document.createElement("button");
-        editBtn.className = "task-btn edit";
-        editBtn.textContent = "Edit";
-
-        // Done button
-        const doneBtn = document.createElement("button");
-        doneBtn.className = "task-btn done";
-        doneBtn.textContent = task.completed
-            ? "Mark as undone"
-            : "Mark as done";
-
-        // Delete button
-        const deleteBtn = document.createElement("button");
-        deleteBtn.className = "task-btn delete";
-        deleteBtn.textContent = "Delete";
-
-        actionDiv.append(editBtn, doneBtn, deleteBtn);
-        li.append(span, actionDiv);
-        taskList.appendChild(li);
-    });
-}
-
 renderTask();
